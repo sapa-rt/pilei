@@ -462,6 +462,7 @@ input,select,textarea{font-size:.92rem}
 #menu .fitur.on .lingkaran{outline:3px solid var(--gold);outline-offset:2px}
 #menu .fitur:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed}
 #menu .fitur:disabled:active{transform:none}
+@media(max-width:767px){#menu.m3{grid-template-columns:repeat(3,minmax(0,1fr))}}   /* Kelurahan: 3 tombol sebaris di HP */
 @media(min-width:768px){#menu{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}}
 @media(min-width:900px){main:has(#menu) #menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -758,7 +759,7 @@ const stEnd=(rows,k)=>{const r=rows.filter(t=>kind(t)==k);return r.length?Math.m
 const ended=(rows,k)=>{const e=stEnd(rows,k);return e!=null&&Date.now()>e};
 const mLabel=(k,t,rows)=>k=='pencalonan'&&ended(rows,'pencalonan')?'Daftar Calon':t;
 const menuShow=(k,cur,rows)=>k=='tahapan'?true:k=='pemilih'?entered(rows,'pendataan')&&!ended(rows,'penetapan'):k=='pendata'?cur.has('pendataan'):k=='pencalonan'?entered(rows,'pencalonan'):k=='penghitungan'?hitOn(rows):k=='penetapan'?entered(rows,'penetapan'):cur.has(UN[k])||(['pemilihan','penghitungan','penetapan'].includes(k)&&entered(rows,k));
-const menuHtml=(M,rows)=>{const cur=curKinds(rows);return `<section class="flat"><h3>${ic(I_GRD,20)}Fitur Utama</h3><div id="menu">${M.map(([k,t,i,c])=>`<button type="button" class="fitur" data-k="${k}" style="--c:${c}"${menuShow(k,cur,rows)?'':' disabled'}><span class="lingkaran">${ic(i,26)}</span><span class="nama">${mLabel(k,t,rows)}</span></button>`).join('')}</div></section>`};
+const menuHtml=(M,rows)=>{const cur=curKinds(rows);return `<section class="flat"><h3>${ic(I_GRD,20)}Fitur Utama</h3><div id="menu" class="m3">${M.map(([k,t,i,c])=>`<button type="button" class="fitur" data-k="${k}" style="--c:${c}"${menuShow(k,cur,rows)?'':' disabled'}><span class="lingkaran">${ic(i,26)}</span><span class="nama">${mLabel(k,t,rows)}</span></button>`).join('')}</div></section>`};
 const menuVis=rows=>{const M0=typeof KM!='undefined'?KM:[];const cur=curKinds(rows);document.querySelectorAll('#menu button').forEach(b=>{b.disabled=!menuShow(b.dataset.k,cur,rows);const L=mLabel(b.dataset.k,(M0.find(x=>x[0]==b.dataset.k)||[])[1],rows);const n=b.querySelector('.nama');if(L&&n)n.textContent=L})};
 const bindMenu=cb=>{$('#menu').onclick=e=>{const bt=e.target.closest('button');if(!bt)return;document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b==bt));cb(bt.dataset.k)}};
 function stat3(kk,mm){kk=+kk||0;mm=+mm||0;return `<div class="st3"><div><b>${kk}</b><small>Jumlah KK</small></div><div><b>${mm}</b><small>Memilih</small></div><div><b>${Math.max(0,kk-mm)}</b><small>Tidak Memilih</small></div></div>`}
